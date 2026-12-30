@@ -57,7 +57,7 @@ def extract_text_from_url(url: str) -> str:
     clean_target = url.strip()
     reader_url = f"https://r.jina.ai/{clean_target}"
     headers = {
-        "User-Agent": "Mozilla/5.0",
+        # FIX: removed the "Mozilla/5.0" User-Agent; r.jina.ai blocks it with a 403, so every link failed
         "X-Return-Format": "markdown",
         "X-Remove-Selector": "nav, header, footer",
         "X-Retain-Images": "none",
